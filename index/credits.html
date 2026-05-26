@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завершение - Код Грамматикуса</title>
+    <style>
+        body {
+            background-color: #0a0a2a;
+            color: #00ffcc;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .link {
+            color: #ffff00;
+            text-decoration: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border: 2px solid #ffff00;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .link:hover {
+            background-color: #ffff00;
+            color: #0a0a2a;
+        }
+        
+        .system {
+            background: #111122;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #00ffcc;
+            border-left: 5px solid #00ffcc;
+        }
+        
+        .success {
+            background: #003300;
+            color: #66ff66;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #00ff44;
+        }
+        
+        .dialog {
+            background: #1a1a1a;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 3px solid #ffff00;
+        }
+        
+        .rule {
+            background: #002200;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 3px solid #00ff44;
+        }
+        
+        h1, h2, h3 {
+            color: #ffff00;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        li {
+            margin: 10px 0;
+            padding: 10px;
+            background: #1a1a3a;
+            border-left: 3px solid #ffff00;
+        }
+        
+        .achievement {
+            background: #2a2a4a;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="system">
+        <h1>🎊 СПАСИБО ЗА УЧАСТИЕ В ОПЕРАЦИИ!</h1>
+    </div>
+
+    <div class="success">
+        <h2>📚 ГРАМОТНОСТЬ — ЭТО СУПЕРСИЛА!</h2>
+        <p>Вы доказали, что русский язык — это не скучные правила, а увлекательное приключение и мощный инструмент для выражения мыслей.</p>
+    </div>
+
+    <div class="dialog">
+        <h3>🏆 ВАШИ ДОСТИЖЕНИЯ:</h3>
+        <div class="achievement">
+            <p>✅ Восстановили 6 грамматических модулей</p>
+            <p>✅ Нашли союзника в лице Алексея</p>
+            <p>✅ Создали основу для команды Тотального диктанта-2026</p>
+            <p>✅ Доказали, что грамотность — это актуально и важно</p>
+        </div>
+    </div>
+
+    <div class="rule">
+        <h3>👥 РАЗРАБОТЧИКИ:</h3>
+        <p><strong>Центральная городская библиотека им. А.С. Пушкина</strong><br>
+        г. Сургут, Ханты-Мансийский автономный округ</p>
+        <p>При поддержке организаторов Тотального диктанта</p>
+    </div>
+
+    <div class="system">
+        <h2 style="color: #ffff00;">ЖДЁМ ВАС НА ТОТАЛЬНОМ ДИКТАНТЕ 2026!</h2>
+        <a class="link" href="index.html">🔄 НАЧАТЬ ЗАНОВО</a>
+    </div>
+
+    <script>
+        // Очистка прогресса при завершении игры
+        localStorage.removeItem('module1');
+        localStorage.removeItem('module2');
+        localStorage.removeItem('module3');
+        localStorage.removeItem('module4');
+        localStorage.removeItem('module5');
+        localStorage.removeItem('module6');
+    </script>
+</body>
+</html>

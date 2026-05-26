@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модуль 1: Синтаксис - Код Грамматикуса</title>
+    <style>
+        body {
+            background-color: #0a0a2a;
+            color: #00ffcc;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .link {
+            color: #ffff00;
+            text-decoration: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border: 2px solid #ffff00;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .link:hover {
+            background-color: #ffff00;
+            color: #0a0a2a;
+        }
+        
+        .system {
+            background: #111122;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #00ffcc;
+            border-left: 5px solid #00ffcc;
+        }
+        
+        .alert {
+            background: #330000;
+            color: #ff6666;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #ff3333;
+        }
+        
+        .success {
+            background: #003300;
+            color: #66ff66;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #00ff44;
+        }
+        
+        .dialog {
+            background: #1a1a1a;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 3px solid #ffff00;
+            font-style: italic;
+        }
+        
+        .task {
+            background: #2a2a4a;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #6666ff;
+        }
+        
+        .rule {
+            background: #002200;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 3px solid #00ff44;
+            font-size: 0.9em;
+        }
+        
+        input[type="text"] {
+            background: #1a1a1a;
+            color: #00ffcc;
+            border: 2px solid #ffff00;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            width: 300px;
+            margin: 10px 0;
+        }
+        
+        button {
+            background: #ffff00;
+            color: #0a0a2a;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        
+        button:hover {
+            background: #ffaa00;
+        }
+        
+        .center {
+            text-align: center;
+        }
+        
+        h1, h2, h3 {
+            color: #ffff00;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="system">
+        <h2>📄 МОДУЛЬ 01: Синтаксис - Сложное предложение</h2>
+    </div>
+
+    <div class="dialog">
+        <h3>А.С. Пушкин "Евгений Онегин"</h3>
+        <p>"Мой дядя самых честных правил<br>
+        Когда не в шутку занемог<br>
+        Он уважать себя заставил<br>
+        И лучше выдумать не мог."</p>
+    </div>
+
+    <div class="alert">
+        <h3>⚠️ СИСТЕМНОЕ ПРЕДУПРЕЖДЕНИЕ</h3>
+        <p>Нарушена синтаксическая структура сложного предложения. Отсутствует знак препинания между главной и придаточной частями.</p>
+    </div>
+
+    <div class="task">
+        <h3>🎯 ЗАДАНИЕ</h3>
+        <p>Вирус удалил знак, разделяющий две грамматические основы. Вставьте нужный знак после слова «правил».</p>
+        
+        <input type="text" id="input1" placeholder="Введите знак препинания...">
+        <button onclick="checkModule1()">🔍 ПРОВЕРИТЬ</button>
+        
+        <div id="result1" style="margin-top: 15px;"></div>
+    </div>
+
+    <script>
+        function checkModule1() {
+            const input = document.getElementById('input1').value.toLowerCase();
+            const result = document.getElementById('result1');
+            
+            if (input === ',' || input === 'запятая') {
+                // Сохраняем прогресс
+                localStorage.setItem('module1', 'completed');
+                
+                result.innerHTML = `
+                    <div class="success">
+                        <h3>✅ МОДУЛЬ ВОССТАНОВЛЕН!</h3>
+                        <p>Запятая возвращена на место.</p>
+                        <div class="rule">
+                            <strong>📚 ПРАВИЛО:</strong> В сложном предложении его части разделяются запятыми. Здесь представлено бессоюзное сложное предложение, где вторая часть раскрывает содержание первой.
+                        </div>
+                        <p><a class="link" href="terminal.html">⬅ ВЕРНУТЬСЯ К ТЕРМИНАЛУ</a></p>
+                    </div>
+                `;
+            } else {
+                result.innerHTML = `
+                    <div class="alert">
+                        <p>❌ ОШИБКА! Проанализируйте грамматические основы: 1) Дядя правил; 2) Он занемог. Что их разделяет?</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

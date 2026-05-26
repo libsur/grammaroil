@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главный терминал - Код Грамматикуса</title>
+    <style>
+        body {
+            background-color: #0a0a2a;
+            color: #00ffcc;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .link {
+            color: #ffff00;
+            text-decoration: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border: 2px solid #ffff00;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .link:hover {
+            background-color: #ffff00;
+            color: #0a0a2a;
+        }
+        
+        .system {
+            background: #111122;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #00ffcc;
+            border-left: 5px solid #00ffcc;
+        }
+        
+        .alert {
+            background: #330000;
+            color: #ff6666;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #ff3333;
+        }
+        
+        .success {
+            background: #003300;
+            color: #66ff66;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #00ff44;
+        }
+        
+        .progress {
+            background: #333355;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        
+        .progress-bar {
+            background: #ffff00;
+            height: 10px;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .center {
+            text-align: center;
+        }
+        
+        h1, h2, h3 {
+            color: #ffff00;
+            text-align: center;
+        }
+    </style>
+    <script>
+        // Функция для проверки прогресса
+        function getProgress() {
+            const modules = ['module1', 'module2', 'module3', 'module4', 'module5', 'module6'];
+            let completed = 0;
+            
+            modules.forEach(module => {
+                if (localStorage.getItem(module) === 'completed') {
+                    completed++;
+                }
+            });
+            
+            return {
+                completed: completed,
+                total: modules.length,
+                percent: (completed / modules.length) * 100
+            };
+        }
+        
+        // Функция для проверки всех модулей
+        function allModulesCompleted() {
+            const progress = getProgress();
+            return progress.completed === progress.total;
+        }
+        
+        // Обновление прогресса при загрузке страницы
+        window.onload = function() {
+            const progress = getProgress();
+            document.getElementById('progress-bar').style.width = progress.percent + '%';
+            document.getElementById('progress-text').textContent = `Модулей восстановлено: ${progress.completed}/6`;
+            
+            // Показ/скрытие финальной ссылки
+            if (allModulesCompleted()) {
+                document.getElementById('final-link').style.display = 'block';
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="system">
+        <h2>🖥️ ГЛАВНЫЙ ТЕРМИНАЛ УПРАВЛЕНИЯ</h2>
+        <p><em>СИСТЕМНЫЙ ЖУРНАЛ: Протокол Забвения коррумпировал 6 ключевых модулей русской грамматики. Каждый модуль содержит литературный фрагмент с преднамеренными ошибками.</em></p>
+    </div>
+
+    <div class="progress">
+        <strong>ПРОГРЕСС ВОССТАНОВЛЕНИЯ:</strong>
+        <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+        <p id="progress-text">Модулей восстановлено: 0/6</p>
+    </div>
+
+    <h3>📁 ДОСТУП К ФАЙЛОВЫМ КЛАСТЕРАМ:</h3>
+
+    <div class="grid">
+        <a class="link" href="module1.html">[МОДУЛЬ 01]<br>Синтаксис: Сложное предложение<br><span id="status1">🔴 ПОВРЕЖДЁН</span></a>
+        
+        <a class="link" href="module2.html">[МОДУЛЬ 02]<br>Грамматика: Деепричастный оборот<br><span id="status2">🔴 ЗАРАЖЁН</span></a>
+        
+        <a class="link" href="module3.html">[МОДУЛЬ 03]<br>Орфография: Сложные слова<br><span id="status3">🔴 ПОВРЕЖДЁН</span></a>
+        
+        <a class="link" href="module4.html">[МОДУЛЬ 04]<br>Пунктуация: Диалог<br><span id="status4">🔴 ЗАБЛОКИРОВАН</span></a>
+        
+        <a class="link" href="module5.html">[МОДУЛЬ 05]<br>Морфология: Глаголы-исключения<br><span id="status5">🔴 НЕСТАБИЛЕН</span></a>
+        
+        <a class="link" href="module6.html">[МОДУЛЬ 06]<br>Стилистика: Инверсия<br><span id="status6">🔴 КОРРУМПИРОВАН</span></a>
+    </div>
+
+    <div id="final-link" style="display: none;">
+        <div class="success">
+            <h3>🎉 ВСЕ МОДУЛИ АКТИВИРОВАНЫ!</h3>
+            <p>Доступ к центральному серверу разблокирован. Вычислить местоположение Грамматикуса.</p>
+            <div class="center">
+                <a class="link" href="final.html">🚀 ВЫЧИСЛИТЬ МЕСТОПОЛОЖЕНИЕ ГРАММАТИКУСА</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Обновление статусов модулей
+        const modules = ['module1', 'module2', 'module3', 'module4', 'module5', 'module6'];
+        modules.forEach((module, index) => {
+            if (localStorage.getItem(module) === 'completed') {
+                document.getElementById(`status${index + 1}`).innerHTML = '✅ ВОССТАНОВЛЕН';
+            }
+        });
+    </script>
+</body>
+</html>

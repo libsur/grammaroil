@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модуль 2: Грамматика - Код Грамматикуса</title>
+    <style>
+        body {
+            background-color: #0a0a2a;
+            color: #00ffcc;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .link {
+            color: #ffff00;
+            text-decoration: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border: 2px solid #ffff00;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .link:hover {
+            background-color: #ffff00;
+            color: #0a0a2a;
+        }
+        
+        .system {
+            background: #111122;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #00ffcc;
+            border-left: 5px solid #00ffcc;
+        }
+        
+        .alert {
+            background: #330000;
+            color: #ff6666;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #ff3333;
+        }
+        
+        .success {
+            background: #003300;
+            color: #66ff66;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #00ff44;
+        }
+        
+        .dialog {
+            background: #1a1a1a;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 3px solid #ffff00;
+            font-style: italic;
+        }
+        
+        .task {
+            background: #2a2a4a;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #6666ff;
+        }
+        
+        .rule {
+            background: #002200;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 3px solid #00ff44;
+            font-size: 0.9em;
+        }
+        
+        input[type="text"] {
+            background: #1a1a1a;
+            color: #00ffcc;
+            border: 2px solid #ffff00;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            width: 300px;
+            margin: 10px 0;
+        }
+        
+        button {
+            background: #ffff00;
+            color: #0a0a2a;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        
+        button:hover {
+            background: #ffaa00;
+        }
+        
+        .center {
+            text-align: center;
+        }
+        
+        h1, h2, h3 {
+            color: #ffff00;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="system">
+        <h2>📄 МОДУЛЬ 02: Грамматика - Деепричастный оборот</h2>
+    </div>
+
+    <div class="dialog">
+        <h3>М.Ю. Лермонтов "Герой нашего времени"</h3>
+        <p>"— А как же Печорин? — спросил я.<br>
+        — Печорин умер возвращаясь из Персии.<br>
+        Я не могла произнести ни слова от радости."</p>
+    </div>
+
+    <div class="alert">
+        <h3>⚠️ СИСТЕМНОЕ ПРЕДУПРЕЖДЕНИЕ</h3>
+        <p>Обнаружена ошибка в конструкции с деепричастным оборотом. Нарушено правило обособления.</p>
+    </div>
+
+    <div class="task">
+        <h3>🎯 ЗАДАНИЕ</h3>
+        <p>Деепричастный оборот «возвращаясь из Персии» не выделен знаками препинания. Исправьте ошибку.</p>
+        
+        <input type="text" id="input2" placeholder="Укажите место для знаков (формат: ,..., )">
+        <button onclick="checkModule2()">🔍 ПРОВЕРИТЬ</button>
+        
+        <div id="result2" style="margin-top: 15px;"></div>
+    </div>
+
+    <script>
+        function checkModule2() {
+            const input = document.getElementById('input2').value.toLowerCase();
+            const result = document.getElementById('result2');
+            
+            if (input === ',...' || input.includes('запятые')) {
+                // Сохраняем прогресс
+                localStorage.setItem('module2', 'completed');
+                
+                result.innerHTML = `
+                    <div class="success">
+                        <h3>✅ МОДУЛЬ ВОССТАНОВЛЕН!</h3>
+                        <p>Деепричастный оборот выделен.</p>
+                        <div class="rule">
+                            <strong>📚 ПРАВИЛО:</strong> Деепричастный оборот всегда выделяется запятыми, независимо от его позиции в предложении. Здесь он стоит после определяемого слова «умер» и отделяется запятой.
+                        </div>
+                        <p><a class="link" href="terminal.html">⬅ ВЕРНУТЬСЯ К ТЕРМИНАЛУ</a></p>
+                    </div>
+                `;
+            } else {
+                result.innerHTML = `
+                    <div class="alert">
+                        <p>❌ ДЕФЕКТ! Вспомните: деепричастие с зависимыми словами образует оборот, который обособляется с двух сторон.</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
